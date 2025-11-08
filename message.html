@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message for Aubrey 💌</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(120deg, #ff9ec4, #ffbcd4, #ffcce7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+  }
+
+  .message-box {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 25px 30px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 700px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
+    animation: fadeIn 2s ease-in-out;
+    min-height: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+
+  .typing {
+    display: inline-block;
+    border-right: 2px solid #fff;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .floating {
+    position: absolute;
+    font-size: 25px;
+    animation: floatUp linear infinite;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity:1; }
+    100% { transform: translateY(-20vh) scale(1); opacity:0; }
+  }
+
+  @media (max-width: 768px) {
+    .message-box { font-size: 1rem; padding: 20px 25px; }
+  }
+
+  @media (max-width: 480px) {
+    .message-box { font-size: 0.95rem; padding: 15px 20px; min-height: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="message-box">
+  <p class="typing" id="loveMessage"></p>
+</div>
+
+<!-- Autoplay audio -->
+<audio id="loveAudio" autoplay loop>
+  <source src="PALAGI.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+
+<script>
+ // Floating cute emojis and heart images
+const floatingEmojis = ["💖","💞","💓","💕","💗","✨","🌸","🐱"];
+const heartImages = ["love.jpg","love1.jpg","renelle.jpg","renelle1.jpg","renelle2.jpg"]; // <-- put your heart images in the same folder
+
+function createFloating() {
+  const float = document.createElement('div');
+  float.classList.add('floating');
+
+  // Randomly choose emoji or heart image
+  if (Math.random() < 0.3) { // 30% chance to show heart image
+    const img = document.createElement('img');
+    img.src = heartImages[Math.floor(Math.random()*heartImages.length)];
+    img.style.width = (20 + Math.random()*30) + "px";
+    img.style.height = "auto";
+    float.appendChild(img);
+  } else {
+    float.innerText = floatingEmojis[Math.floor(Math.random()*floatingEmojis.length)];
+    float.style.fontSize = (15 + Math.random()*20) + 'px';
+  }
+
+  float.style.left = Math.random()*100 + 'vw';
+  float.style.animationDuration = (5 + Math.random()*5) + 's';
+  document.body.appendChild(float);
+  setTimeout(() => float.remove(), 10000);
+}
+
+setInterval(createFloating, 400);
+
+  // Autoplay audio with gentle fade-in
+  const audio = document.getElementById('loveAudio');
+  audio.volume = 0.0;
+  audio.play().then(() => {
+    const fadeIn = setInterval(() => {
+      if(audio.volume < 0.5) audio.volume += 0.02;
+      else clearInterval(fadeIn);
+    }, 200);
+  }).catch(() => {
+    document.body.addEventListener('click', () => { audio.play(); }, {once:true});
+  });
+
+  // Typing effect with scrollable box
+  const message = `
+Hi Aubrey 💖,
+
+Kahit hindi pa tayo nagkikita, alam kong may espesyal na connection na tayo.
+Sa bawat pa-paalam mo sakin na aalis ka o kakain kana o tutupad ka, pakiramdam ko ang espesyal ko sayo haha.
+Minsan nga, nauubos ang mga topic natin at may katahimikan sa chat,
+pero kahit ganoon, gusto ko pa rin makausap ka.
+Ang puso ko ay nananatiling parin sa'yo,
+at mamahalin kita nang buong puso ko tulad ng pagmamahal ko sa Iglesia.
+
+Gusto kong maging matatag pa, focus muna tayo sa pag aaral at sa work, I LOVE YOUUU LOVE HAHAHA.
+Ang distansya man natin sa isa’t isa, hindi ito makakapigil sa pagmamahal ko sayo loveee.
+Pangako ko, sa tamang panahon, hindi lang online kundi personal na promise wahahaha,
+gusto kong ipakita sa'yo at sa pamilya mo ang tunay kong pagmamahal.
+Gusto kong malaman mo na kahit malayo tayo, ikaw lang ang iniisip ko,
+at handa akong maging tapat at loyal sa’yo sa bawat araw.
+
+Sa bawat araw na dumadaan, lalo kong nararamdaman ang halaga mo sa buhay ko.
+Ang simpleng pag-papakilig mo sakin hahaha, at ang boses mo sa vm, ang bawat maliit na bagay na ginagawa mo,
+ay nagbibigay sa akin ng kaligayahan na hindi ko maipaliwanag.
+Gustong-gusto ko kada araw na makausap ka,
+at kapag dumating ang panahon, hinding-hindi kita palalampasin.
+Pangako ko na ipaparamdam ko sayo ang pagmamahal ko sa lahat ng paraan na kaya ko,
+I-PAGPAPANATA KITA SA AMA, AUBREY.
+
+Sana sa bawat pagdinig mo ng mga salitang ito, maramdaman mo ang tibok ng puso ko para sa'yo.
+Mahal na mahal kita, Aubrey 💌
+At kung ipahintulot ng Panginoon, ikaw ang makakasama ko habang buhay.
+Magiging matatag ako at hindi kita sasaktan dahil kung gaano ka kamahal ng Panginoon, ganoon din kita kamahal ko.
+Hindi ko naman hangad na maging perpekto ako para sayo, pero pangako ko na gagawin ko lahat para maging karapat-dapat ako sa pagmamahal mo.
+
+Lagi mong tandaan: Kada araw gusto kita makita e talagang busy lang talaga ako,
+sa work, sa school, sa family WAHHAHAHA pero nakuha ko pa gumawa ng website for you dba? WAHAHAHAHA.
+Alam mo habang ginagawa ko to, ang saya ko WAAHHAHAWAHAHAH  sana magustuhan mo loveeeeeee.
+`;
+
+  let index = 0;
+  const loveMessage = document.getElementById('loveMessage');
+  const messageBox = loveMessage.parentElement;
+
+  let autoScroll = true;
+  messageBox.addEventListener('scroll', () => {
+    const maxScroll = messageBox.scrollHeight - messageBox.clientHeight;
+    autoScroll = messageBox.scrollTop >= maxScroll - 5;
+  });
+
+  function typeLetter() {
+    if(index < message.length) {
+      loveMessage.innerHTML += message.charAt(index);
+      index++;
+
+      if(autoScroll) {
+        messageBox.scrollTop = messageBox.scrollHeight;
+      }
+
+      setTimeout(typeLetter, 50);
+    }
+  }
+  typeLetter();
+</script>
+
+</body>
+</html>
